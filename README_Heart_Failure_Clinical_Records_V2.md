@@ -2,27 +2,19 @@
 
 ## Project Overview
 
-This project evaluates several machine-learning models for predicting mortality among patients with heart failure using clinical variables available at baseline.
+This project compares several machine learning models for predicting mortality in patients with heart failure using clinical information available at baseline.
 
-The project builds on the exploratory data analysis and statistical analysis performed in V1. This second part focuses on:
+It builds on the exploratory data analysis and statistical findings from V1. The second phase focuses on model development and comparison, clinically relevant performance metrics, class imbalance, and classification thresholds. It also examines model stability through cross-validation, potential target leakage, and limitations that affect clinical applicability.
 
-- Building and comparing classification models
-- Prioritizing clinically relevant evaluation metrics
-- Addressing moderate class imbalance
-- Exploring classification thresholds
-- Evaluating model stability using cross-validation
-- Identifying potential target leakage
-- Discussing clinical applicability and limitations
-
-The project is intended as an educational portfolio project and not as a clinically validated decision-support system.
+The project serves as an educational portfolio project rather than a clinically validated decision-support system.
 
 ## Clinical Objective
 
 The objective is to identify patients with heart failure who may be at increased risk of death during follow-up.
 
-In a screening or early-warning context, missing a high-risk patient may be more harmful than producing an additional false-positive alert. Therefore, **recall (sensitivity) for the positive class** was selected as the primary evaluation metric.
+In a clinical screening or early-warning setting, failing to identify a high-risk patient may have more serious consequences than generating an additional false-positive alert. For this reason, **recall (sensitivity) for the positive class** was selected as the primary evaluation metric.
 
-Precision was considered alongside recall because excessive false-positive alerts could increase workload and contribute to alert fatigue in an already resource-constrained healthcare system.
+Precision was also considered. Too many false-positive alerts could increase staff workload and contribute to alert fatigue in an already resource-constrained healthcare system.
 
 ## Dataset
 
@@ -30,25 +22,24 @@ The project uses the Heart Failure Clinical Records Dataset described by Chicco 
 
 > Chicco D, Jurman G. Machine learning can predict survival of patients with heart failure from serum creatinine and ejection fraction alone. *BMC Medical Informatics and Decision Making*. 2020;20:16.
 
-The dataset contains records from **299 patients with heart failure**.
+The dataset contains clinical records from 299 patients with heart failure.
 
-### Outcome distribution
+### Outcome Distribution
 
-- 203 patients survived: 67.9%
-- 96 patients died during follow-up: 32.1%
+Of the 299 patients, 203 (67.9%) survived and 96 (32.1%) died during follow-up.
 
-This represents a moderate class imbalance. Accuracy alone would therefore be insufficient for evaluating model performance.
+The distribution shows a moderate class imbalance in favor of survivors. Accuracy alone is therefore insufficient for assessing model performance.
 
-### Target variable
+### Target Variable
 
-`death_event`
+The target variable is `death_event`:
 
-- `0`: Patient survived during follow-up
-- `1`: Patient died during follow-up
+- `0`: Patient survived during follow-up.
+- `1`: Patient died during follow-up.
 
-### Predictor variables
+### Predictor Variables
 
-The models use 11 baseline demographic, laboratory, clinical, and lifestyle variables:
+The models use 11 demographic, clinical, laboratory, and lifestyle variables available at baseline:
 
 - Age
 - Anaemia
@@ -62,30 +53,25 @@ The models use 11 baseline demographic, laboratory, clinical, and lifestyle vari
 - Sex
 - Smoking status
 
-Both continuous and binary predictors were included.
+The dataset includes both continuous and binary predictors.
 
 ## Feature Exclusions and Leakage Prevention
 
-The following variables were excluded from the predictors:
+Two variables were excluded from predictive modeling.
 
 ### `Unnamed: 0`
 
-This variable represents a technical row index and has no clinical meaning.
+This variable is a technical row index with no clinical meaning.
 
 ### `time`
 
-`time` represents follow-up duration rather than information available at the intended baseline prediction point.
+The variable `time` records follow-up duration. It does not represent information available at the time of the initial clinical assessment.
 
-Including follow-up time could introduce target leakage because it contains information accumulated after the initial clinical assessment. It was therefore excluded from all predictive models.
+Including this variable could introduce target leakage, as it contains information collected after the intended prediction point. All predictive models therefore exclude follow-up duration.
 
 ## Data Preparation
 
-The data were divided into:
-
-- 75% training data
-- 25% test data
-
-A stratified split was used to preserve the outcome distribution:
+The dataset was divided into a training set (75%) and a test set (25%). Stratification preserved the outcome distribution across both sets.
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(
@@ -97,13 +83,13 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 ```
 
-The same split was used for all models to ensure a fair comparison.
+All models used the same train-test split to ensure a consistent comparison.
 
-Feature scaling was not retained because the final model set consisted of Gaussian Naive Bayes and tree-based algorithms, which did not require scaling for this analysis.
+Feature scaling was not retained because the final selection of models consisted of Gaussian Naive Bayes and tree-based algorithms, which did not require scaling for this analysis.
 
 ## Models
 
-The following models were evaluated:
+The analysis compared five classification models:
 
 1. Gaussian Naive Bayes
 2. Decision Tree
@@ -111,13 +97,13 @@ The following models were evaluated:
 4. Random Forest
 5. XGBoost
 
-Gaussian Naive Bayes was included as a simple baseline. Because the predictors contain both continuous and binary variables, its Gaussian distribution assumption is not fully satisfied for every feature.
+Gaussian Naive Bayes served as a simple baseline. Since the dataset contains both continuous and binary predictors, not all features meet the model's Gaussian distribution assumption.
 
-Hyperparameters for the tuned models were evaluated using `GridSearchCV` with five-fold cross-validation. Recall was used as the refitting metric because of the clinical priority placed on reducing false negatives.
+Hyperparameter tuning used `GridSearchCV` with five-fold cross-validation. Recall served as the refitting metric, reflecting the clinical priority of reducing false-negative predictions.
 
 ## Test-Set Performance
 
-All models were compared using predictions from the same held-out test set.
+All models were evaluated on the same held-out test set.
 
 | Model | F1 | Recall | Accuracy | Precision |
 |---|---:|---:|---:|---:|
@@ -127,28 +113,28 @@ All models were compared using predictions from the same held-out test set.
 | Random Forest | 0.578 | 0.542 | 0.747 | 0.619 |
 | XGBoost | 0.478 | 0.458 | 0.680 | 0.500 |
 
-At the default threshold of 0.50, the Decision Tree achieved the highest recall. However, its precision was only 0.500 and its accuracy was equal to the 68% majority-class baseline.
+At the default classification threshold of 0.50, the Decision Tree achieved the highest recall. However, its precision was only 0.500, and its accuracy did not exceed the majority-class baseline of 68%.
 
-The Random Forest achieved slightly lower recall but the highest F1 score, precision, accuracy, ROC-AUC, and PR-AUC among the evaluated models. It was therefore selected as the most suitable preliminary compromise for the stated clinical objective.
+The Random Forest achieved slightly lower recall but performed best in terms of F1-score, precision, accuracy, ROC-AUC, and PR-AUC. It therefore offered the most suitable preliminary balance between the evaluated metrics for the defined clinical objective.
 
-This selection should not be interpreted as evidence that the model is ready for clinical use.
+This does not mean that the model is suitable for clinical use.
 
 ## Confusion Matrix Interpretation
 
-At the default threshold of 0.50, the unweighted Random Forest:
+At the default threshold of 0.50, the unweighted Random Forest produced the following results:
 
-- Correctly identified 13 of 24 death events
-- Missed 11 death events
-- Generated 8 false-positive alerts
-- Correctly classified 43 of 51 survivors
+| Actual outcome | Predicted survival | Predicted death |
+|---|---:|---:|
+| Survival | 43 | 8 |
+| Death | 11 | 13 |
 
-The corresponding recall was 54.2%.
+The model correctly identified 13 of 24 death events, corresponding to a recall of 54.2%. It missed 11 death events and incorrectly classified eight survivors as high-risk patients. Of the 51 survivors, 43 were correctly classified.
 
-Although this model offered the best overall metric balance, missing 11 of 24 observed death events would be clinically concerning and prevents any claim of clinical readiness.
+Although the Random Forest offered the best overall balance between evaluation metrics, missing 11 of 24 death events is a substantial limitation in a clinical screening setting.
 
 ## ROC-AUC and PR-AUC
 
-Probabilities generated by each model were evaluated using ROC-AUC and precision–recall AUC.
+ROC-AUC and precision-recall AUC were calculated using the probabilities generated by each model.
 
 | Model | ROC-AUC | PR-AUC |
 |---|---:|---:|
@@ -158,21 +144,25 @@ Probabilities generated by each model were evaluated using ROC-AUC and precision
 | Tuned Decision Tree | 0.722 | 0.483 |
 | Decision Tree | 0.654 | 0.425 |
 
-The Random Forest achieved both the highest ROC-AUC and the highest PR-AUC.
+The Random Forest achieved the highest ROC-AUC and PR-AUC among the evaluated models.
 
-Because the positive class is clinically important and moderately underrepresented, PR-AUC was considered particularly informative. These results come from a small internal test set and should not be interpreted as proof of general superiority.
+PR-AUC was particularly relevant because the positive class is both clinically important and moderately underrepresented.
+
+However, these results are based on a small internal test set. They do not establish that the Random Forest would outperform the other models in different patient populations.
 
 ## Cross-Validation
 
-Five-fold cross-validation was used within the training data for hyperparameter selection. Mean scores and their standard deviations should be interpreted together because the small cohort can produce noticeable variation between folds.
+Hyperparameter selection used five-fold cross-validation within the training set.
 
-The held-out test set was not used to fit model parameters. However, the later threshold analysis was exploratory and did use the test set, so it does not represent an independently validated threshold selection.
+Given the small cohort, performance may vary considerably between individual folds. Mean scores should therefore be interpreted alongside their standard deviations.
+
+The held-out test set was not used to fit model parameters. However, the subsequent exploratory threshold analysis used the test set. Threshold performance was therefore not independently validated.
 
 ## Exploratory Threshold Analysis
 
-The default classification threshold was 0.50. Lower thresholds were explored to examine the trade-off between missed death events and false-positive alerts.
+The default classification threshold was 0.50. Lower thresholds were examined to determine how changes in sensitivity affected the number of missed death events and false-positive alerts.
 
-For the Random Forest:
+The Random Forest produced the following results:
 
 | Threshold | Recall | Precision | False Negatives | False Positives |
 |---:|---:|---:|---:|---:|
@@ -187,81 +177,60 @@ For the Random Forest:
 | 0.50 | 0.542 | 0.619 | 11 | 8 |
 | 0.55 | 0.458 | 0.611 | 13 | 7 |
 
-A threshold of 0.30 increased recall to 83.3% but generated 17 false-positive alerts. A threshold of 0.35 reduced false positives to 14 but also reduced recall to 70.8%. This illustrates the operational trade-off between missed outcomes and alert burden.
+Lowering the threshold to 0.30 increased recall to 83.3% but generated 17 false-positive alerts. At a threshold of 0.35, the number of false positives decreased to 14, while recall dropped to 70.8%.
 
-No threshold was selected as optimal. These thresholds were explored using the test set and were included only to illustrate the clinical trade-off. The default threshold of 0.50 remains the primary test-set evaluation.
+These results illustrate a practical clinical trade-off: detecting more high-risk patients increases the number of alerts that healthcare professionals need to assess.
 
-A final threshold would need to be selected using separate validation data and predefined clinical workflow requirements.
+The analysis did not identify or select an optimal threshold. Its purpose was to explore this trade-off using the available test data. The default threshold of 0.50 remains the primary basis for test-set evaluation.
+
+Selecting a final classification threshold would require separate validation data and predefined clinical workflow requirements.
 
 ## Main Findings
 
-- Accuracy alone was not sufficient because a model predicting survival for every patient would already achieve approximately 68% accuracy.
-- Adding the available baseline variables improved performance compared with using only four continuous predictors.
-- Random Forest provided the most suitable preliminary overall balance at the default threshold.
-- Decision Tree achieved the highest default-threshold recall, but with lower precision and accuracy.
-- Random Forest achieved the highest ROC-AUC and PR-AUC.
-- Lowering the Random Forest threshold increased recall but also increased the number of false-positive alerts.
-- Removing follow-up time substantially reduced model performance, demonstrating why leakage prevention is essential.
-- No model achieved performance sufficient to support clinical deployment.
+A model that classified every patient as a survivor would already achieve approximately 68% accuracy. This illustrates why accuracy alone is insufficient for evaluating mortality prediction in this dataset.
+
+Including the available baseline variables improved performance compared with models using only four continuous predictors.
+
+At the default threshold, the Decision Tree achieved the highest recall but performed worse in terms of precision and accuracy. The Random Forest provided the most suitable preliminary overall balance and achieved the highest ROC-AUC and PR-AUC.
+
+Lowering the Random Forest classification threshold improved mortality detection but also increased the number of false-positive alerts.
+
+Removing follow-up duration substantially reduced model performance, demonstrating the importance of preventing target leakage when developing clinical prediction models.
+
+None of the evaluated models achieved performance sufficient for clinical deployment.
 
 ## Validation Limitations
 
-Model development and hyperparameter selection were performed using cross-validation within the training set. Final performance was evaluated on a held-out internal test set.
+Model development and hyperparameter selection used cross-validation within the training set. Final model performance was evaluated on a held-out internal test set.
 
-No external validation was performed. The results therefore demonstrate internal performance only and should not be interpreted as evidence of generalizability to other hospitals or patient populations.
+The project did not include external validation. The reported results therefore describe internal performance and do not establish generalizability to other hospitals or patient populations.
 
-The test set contained only 75 patients, including 24 death events. Individual classification errors consequently have a substantial effect on the reported metrics.
+The test set contained only 75 patients, including 24 death events. With a sample of this size, individual classification errors can substantially affect the reported performance metrics.
 
 ## Outcome Limitation
 
-The target indicates whether death occurred during follow-up, while follow-up duration varied between **4 and 285 days**.
+The target variable records whether a patient died during follow-up. However, follow-up duration varied between 4 and 285 days. The models therefore do not predict mortality within a fixed time horizon, such as 30 or 90 days. Patients with longer follow-up periods also had more time in which the outcome could occur.
 
-The model therefore does not predict mortality within a fixed time horizon such as 30 or 90 days. Patients with longer follow-up also had more time in which the outcome could occur.
-
-A time-to-event analysis would address varying follow-up and censoring more appropriately. Survival analysis was outside the scope of this classification project.
+A time-to-event analysis would be more appropriate for accounting for differences in follow-up duration and censoring. Survival analysis was outside the scope of this classification project.
 
 ## Clinical Limitations
 
-- The project is based on a small retrospective dataset.
-- The cohort originates from a limited clinical setting.
-- The prediction horizon is not fixed.
-- No external or prospective validation was performed.
-- The models were not compared with established clinical risk scores.
-- No clinical utility or intervention study was conducted.
-- Threshold selection was exploratory.
-- Predictions represent statistical estimates and not treatment recommendations.
-- Associations and feature importance must not be interpreted as causal effects.
-- Performance may differ across demographic groups, hospitals, and healthcare systems.
+The project relies on a small retrospective dataset from a limited clinical setting. It does not define a fixed prediction horizon and includes neither external nor prospective validation.
+
+The analysis did not compare the models with established clinical risk scores. It also did not assess whether using model predictions would improve clinical decisions or patient outcomes through a clinical utility or intervention study.
+
+Threshold analysis was exploratory. Further validation would be necessary before selecting a threshold for a clinical workflow.
+
+The models generate statistical estimates rather than treatment recommendations. Neither statistical associations nor feature importance establish causal relationships.
+
+Performance may also differ across demographic groups, hospitals, and healthcare systems.
 
 ## Conclusion
 
-The project demonstrates a transparent machine-learning workflow for mortality classification in patients with heart failure.
+This project examines how machine learning models can use baseline clinical data to classify mortality outcomes in patients with heart failure.
 
-Among the evaluated models, the Random Forest provided the most suitable preliminary overall performance for the defined screening objective. Nevertheless, at the default threshold it identified only 13 of 24 death events and missed 11. Its performance is insufficient for clinical use.
+Among the evaluated models, the Random Forest offered the most suitable preliminary overall performance for the defined screening objective. At the default classification threshold, however, it identified only 13 of 24 death events and missed 11. Its current performance is insufficient for clinical use.
 
-The results should be regarded as an educational proof of concept. Larger datasets, a fixed prediction horizon, external validation, and prospective clinical evaluation would be required before considering real-world use.
+The threshold analysis illustrates how improving sensitivity can increase the burden of false-positive alerts. Both aspects matter when evaluating a potential clinical screening tool.
 
-## Technologies
-
-- Python
-- pandas
-- NumPy
-- matplotlib
-- seaborn
-- scikit-learn
-- XGBoost
-- Jupyter Notebook / Google Colab
-
-## Repository Structure
-
-```text
-├── Heart_Failure_Clinical_Records_V1.ipynb
-├── Heart_Failure_Clinical_Records_V2.ipynb
-├── README_Heart_Failure_Clinical_Records.md
-└── data/
-    └── heart_failure_clinical_records.csv
-```
-
-## Disclaimer
-
-This project is intended solely for educational and portfolio purposes. It has not been clinically validated and must not be used for diagnosis, prognosis, triage, or treatment decisions.
+The results provide an educational proof of concept rather than evidence of clinical effectiveness. Larger datasets, a fixed prediction horizon, external validation, and prospective clinical evaluation would be necessary before considering real-world use.
