@@ -1,60 +1,35 @@
-# Heart-Failure-Clinical-Records-Dashboard-V1
-Machine learning project analyzing heart failure clinical records to predict patient mortality risk. Includes data preprocessing, exploratory data analysis, feature engineering, and model evaluation for clinical risk stratification.
+# Heart Failure Clinical Records Dashboard – V1
 
+This machine learning project uses clinical records from patients with heart failure to investigate mortality risk. It covers data preprocessing, exploratory data analysis, feature engineering, statistical testing, and predictive modeling for clinical risk stratification.
 
 ## Project Objective
 
-Heart failure remains one of the leading causes of hospitalization and mortality worldwide. Early identification of patients at increased risk of death may support clinical decision-making and improve patient management.
+Heart failure is one of the leading causes of hospitalization and mortality worldwide. Identifying patients at increased risk of death early may help physicians make treatment decisions and improve patient management.
 
-The objective of this project is to identify **demographic and clinical variables associated with mortality in patients with heart failure** using exploratory data analysis (EDA), statistical methods, and predictive machine learning models.
-
-Ultimately, the project aims to demonstrate how clinical data can be transformed into actionable insights for healthcare professionals.
-
----
+This project investigates demographic and clinical variables associated with mortality in patients with heart failure. It combines exploratory data analysis (EDA), statistical methods, and machine learning to examine how routinely collected clinical data can inform clinical decision-making.
 
 ## Research Question
 
-> **Which demographic and clinical variables are associated with mortality in patients with heart failure?**
-
----
+**Which demographic and clinical variables are associated with mortality in patients with heart failure?**
 
 ## Target Variable
 
-The outcome of interest is:
+The target variable for all analyses is `death_event`:
 
-- **death_event**
-  - **0** = Patient survived
-  - **1** = Patient died during the follow-up period
-
-This variable serves as the target for all subsequent analyses.
-
----
+- **0:** Patient survived.
+- **1:** Patient died during the follow-up period.
 
 ## Stakeholders
 
-The findings of this project may be relevant for several stakeholder groups:
+Cardiologists and hospital physicians could use the findings to identify high-risk patients and improve risk assessment at admission. Nursing staff could benefit from a better understanding of which patients require closer monitoring.
 
-- **Cardiologists** – to identify high-risk patients and support treatment decisions.
-- **Hospital physicians** – to improve early risk assessment during admission.
-- **Nursing staff** – to increase awareness of patients requiring closer monitoring.
-- **Hospital management** – to support resource allocation, including ICU capacity planning.
-- **Clinical researchers** – to investigate prognostic factors in heart failure.
-- **Healthcare AI and Data Science teams** – as a foundation for predictive risk models.
-
----
+For hospital management, identifying high-risk patients may support resource allocation, particularly ICU capacity planning. Clinical researchers could use the findings to investigate prognostic factors, while healthcare AI and data science teams could build on them when developing predictive risk models.
 
 ## Potential Clinical Impact
 
-Identifying variables associated with increased mortality could support:
+Identifying clinical variables associated with mortality could help healthcare professionals recognize high-risk patients earlier, adjust monitoring intensity, and determine when to escalate care, including ICU admission. It could also inform the frequency of laboratory and clinical reassessments, improve risk stratification at hospital admission, and support resource allocation.
 
-- Earlier identification of high-risk patients
-- More intensive monitoring of unstable patients
-- Earlier escalation of care (e.g., ICU admission)
-- More frequent laboratory and clinical reassessment
-- Risk stratification at hospital admission
-- Improved allocation of healthcare resources
-
-It is important to note that this project aims to identify statistical associations rather than establish causal relationships.
+The project examines statistical associations. It does not establish causal relationships.
 
 ---
 
@@ -62,28 +37,26 @@ It is important to note that this project aims to identify statistical associati
 
 ## Dataset Overview
 
-## Dataset
-@article{Chicco2020MachineLC,
-  title={Machine learning can predict survival of patients with heart failure from serum creatinine and ejection fraction alone},
-  author={Davide Chicco and Giuseppe Jurman},
-  journal={BMC Medical Informatics and Decision Making},
-  year={2020},
-  volume={20},
-  url={https://api.semanticscholar.org/CorpusID:211018036}
-}
+**Dataset reference:**
 
-This project uses the Heart Failure Clinical Records Dataset, which contains medical records of 299 patients collected at the Faisalabad Institute of Cardiology and the Allied Hospital in Faisalabad, Pakistan, between April and December 2015. The cohort includes 194 male and 105 female patients, aged between 40 and 95 years. All patients had left ventricular systolic dysfunction and had experienced previous heart failure classified as NYHA class III or IV, indicating advanced-stage heart failure.
+Chicco, D., & Jurman, G. (2020). Machine learning can predict survival of patients with heart failure from serum creatinine and ejection fraction alone. *BMC Medical Informatics and Decision Making*, 20.
 
-The dataset consists of 13 clinical, physiological and lifestyle-related features, including both numerical and binary variables. Binary variables include anaemia, high blood pressure, diabetes, sex, and smoking status. Clinical measurements capture key biomarkers relevant to cardiovascular and organ function, such as:
-  - Creatinine phosphokinase (CPK): an enzyme indicating potential muscle or cardiac injury when elevated
-  - Ejection fraction: percentage of blood pumped out of the left ventricle per heartbeat, a key measure of cardiac function
-  - Serum creatinine: an indicator of kidney function, with elevated levels suggesting renal impairment
-  - Serum sodium: electrolyte levels associated with fluid balance and may be affected in heart failure patients
-The target variable is death event, representing patient survival status during an average follow-up period of 130 days. 
+https://api.semanticscholar.org/CorpusID:211018036
 
-This dataset is commonly used for binary classification tasks, particularly in predicting mortality risk in heart failure patients, and is well-suited for machine learning applications in clinical risk stratification.
+The Heart Failure Clinical Records Dataset contains medical records from 299 patients treated at the Faisalabad Institute of Cardiology and the Allied Hospital in Faisalabad, Pakistan, between April and December 2015.
 
-The available variables include:
+The cohort consists of 194 male and 105 female patients aged 40–95 years. All patients had left ventricular systolic dysfunction and a history of heart failure classified as NYHA class III or IV, indicating advanced-stage disease.
+
+The dataset contains 13 clinical, physiological, and lifestyle-related variables, including numerical and binary variables. It records several biomarkers relevant to cardiovascular and organ function:
+
+- **Creatinine phosphokinase (CPK):** An enzyme whose elevation may indicate muscle or cardiac injury.
+- **Ejection fraction:** The percentage of blood pumped out of the left ventricle per heartbeat and a key measure of cardiac function.
+- **Serum creatinine:** A marker of kidney function. Elevated levels may indicate renal impairment.
+- **Serum sodium:** An electrolyte associated with fluid balance that may be affected in patients with heart failure.
+
+The target variable, `death_event`, records whether a patient died during an average follow-up period of 130 days.
+
+The dataset is commonly used for binary classification tasks, particularly mortality prediction in patients with heart failure, and provides a suitable basis for exploring machine learning in clinical risk stratification.
 
 ### Continuous Variables
 
@@ -104,87 +77,51 @@ The available variables include:
 - Smoking
 - Death event (target variable)
 
----
-
 ## Initial Data Quality Assessment
 
-An initial inspection of the dataset included:
+The initial data inspection covered dataset dimensions, variable types, descriptive statistics, and missing values.
 
-- Dataset dimensions
-- Variable overview
-- Descriptive statistics
-- Missing value assessment
-
-### Findings
-
-- No missing values were identified.
-- The dataset is complete and suitable for exploratory analysis without prior imputation.
+The dataset contained no missing values. Exploratory analysis could therefore proceed without prior imputation.
 
 ## Outcome Distribution
 
-The dataset contains **299 patients**, of whom:
+Of the 299 patients in the dataset, 203 (67.9%) survived and 96 (32.1%) died during follow-up.
 
-- **203 patients (67.9%) survived**
-- **96 patients (32.1%) died during follow-up**
+Both outcome classes are reasonably well represented, although the distribution shows a moderate class imbalance in favor of survivors.
 
-Although both outcome classes are well represented, the dataset exhibits a **moderate class imbalance** favoring survivors.
-
-This observation is particularly important for predictive modelling, as model performance cannot be adequately assessed using accuracy alone. Future models should therefore be evaluated using additional metrics such as precision, recall, F1-score, and ROC-AUC.
+This imbalance limits the usefulness of accuracy as a standalone performance metric. Subsequent predictive models should also be evaluated using precision, recall, F1-score, and ROC-AUC.
 
 ## Univariate Analysis
 
-To explore the relationship between clinical characteristics and mortality, a univariate analysis was performed.
+The univariate analysis examined differences in clinical characteristics between survivors and patients who died during follow-up.
 
-Continuous variables were analyzed using boxplots to compare their distributions between survivors and patients with a fatal outcome (`DEATH_EVENT`). The analysis included:
+Boxplots were used to compare the distributions of age, creatinine phosphokinase, ejection fraction, platelet count, and serum creatinine between the two outcome groups.
 
-- Age
-- Creatinine phosphokinase
-- Ejection fraction
-- Platelet count
-- Serum creatinine
+For binary clinical variables, the analysis compared the prevalence of anaemia, diabetes, hypertension, and smoking between survivors and non-survivors.
 
-Binary clinical variables were analyzed using prevalence comparisons between outcome groups:
-
-- Anaemia
-- Diabetes
-- Hypertension
-- Smoking status
-
-This exploratory analysis aimed to identify potential differences between survivors and non-survivors and to generate hypotheses for further statistical testing and machine learning modeling.
+The purpose was to identify potential differences and develop hypotheses for statistical testing and predictive modeling.
 
 ### Key Findings
 
-The exploratory analysis revealed several differences in clinical characteristics between survivors and patients with a fatal outcome.
+Patients who died during follow-up tended to be older and had lower ejection fractions and higher serum creatinine levels than survivors. These observations suggest potential associations between mortality, reduced cardiac function, and impaired renal function.
 
-Patients who experienced a fatal event showed:
-- Lower ejection fraction values, suggesting reduced cardiac function in this group.
-- Higher serum creatinine levels, indicating a potential association between impaired renal function and mortality.
-- Higher age compared to survivors.
+Diabetes, hypertension, smoking status, anaemia, platelet count, and creatinine phosphokinase showed smaller differences between the two groups.
 
-Other variables, including diabetes, hypertension, smoking status, anaemia, platelet count, and creatinine phosphokinase, showed smaller differences between outcome groups in this cohort.
-
-These findings represent associations within the dataset and were used to guide further statistical analysis and machine learning modeling.
+These findings describe associations within the dataset and informed the subsequent statistical analysis and machine learning approach.
 
 ## Statistical Analysis
 
-To identify clinical features associated with mortality, statistical hypothesis testing was performed comparing patients who survived and patients who died during follow-up.
+Statistical hypothesis testing examined whether the observed differences between survivors and non-survivors were statistically significant.
 
 ### Methods
 
-Continuous variables were analyzed using appropriate two-sample tests:
+For approximately normally distributed continuous variables, the analysis used Welch's t-test. For non-normally distributed variables, it used the Mann–Whitney U test.
 
-- **Welch's t-test** was applied for approximately normally distributed variables.
-- **Mann–Whitney U test** was applied for non-normally distributed variables.
+The chi-square test of independence assessed associations between categorical clinical variables and mortality.
 
-Categorical variables were analyzed using:
+The significance level was set at α = 0.05.
 
-- **Chi-square test of independence** to evaluate associations between categorical clinical characteristics and mortality outcome.
-
-A significance level of **α = 0.05** was used.
-
-> Note: Statistical testing was performed as an exploratory analysis. P-values indicate statistical significance but do not measure clinical relevance. Effect sizes should additionally be considered when interpreting differences.
-
----
+The statistical analysis was exploratory. P-values indicate statistical significance but do not quantify clinical relevance. Effect sizes should therefore also be considered when interpreting the results.
 
 ## Results
 
@@ -192,14 +129,12 @@ A significance level of **α = 0.05** was used.
 
 | Feature | Test | Statistic | p-value | Interpretation |
 |---|---|---:|---:|---|
-| Age | Welch t-test | 4.19 | <0.001 | Significant difference: deceased patients were older |
-| Ejection fraction | Welch t-test | -4.57 | <0.001 | Significant difference: deceased patients had lower ejection fraction |
-| Serum creatinine | Welch t-test | 4.15 | <0.001 | Significant difference: deceased patients had higher creatinine levels |
-| Creatinine phosphokinase | Mann–Whitney U | 10028 | 0.684 | No significant difference detected |
-| Platelets | Welch t-test | -0.84 | 0.399 | No significant difference detected |
-| Serum creatinine | Mann–Whitney U | 14190 | <0.001 | Significant difference confirmed using non-parametric testing |
-
----
+| Age | Welch t-test | 4.19 | <0.001 | Patients who died were significantly older |
+| Ejection fraction | Welch t-test | -4.57 | <0.001 | Patients who died had significantly lower ejection fractions |
+| Serum creatinine | Welch t-test | 4.15 | <0.001 | Patients who died had significantly higher creatinine levels |
+| Creatinine phosphokinase | Mann–Whitney U | 10028 | 0.684 | No significant difference |
+| Platelets | Welch t-test | -0.84 | 0.399 | No significant difference |
+| Serum creatinine | Mann–Whitney U | 14190 | <0.001 | Non-parametric testing confirmed a significant difference |
 
 ### Categorical Variables
 
@@ -210,33 +145,23 @@ A significance level of **α = 0.05** was used.
 | High blood pressure | Chi-square test | 1.54 | 0.214 | No significant association with mortality |
 | Smoking | Chi-square test | 0.01 | 0.932 | No significant association with mortality |
 
----
-
 ## Key Findings
 
-The statistical analysis identified several clinical variables significantly associated with mortality:
+Three clinical variables showed statistically significant associations with mortality:
 
-- **Higher age** was associated with increased mortality.
-- **Lower ejection fraction** showed a significant association with mortality, reflecting reduced cardiac function.
-- **Higher serum creatinine levels** were associated with mortality, suggesting a relationship between impaired renal function and outcome.
+- **Age:** Patients who died during follow-up were older.
+- **Ejection fraction:** Lower values were associated with mortality, reflecting reduced cardiac function.
+- **Serum creatinine:** Higher levels were associated with mortality, suggesting a relationship between impaired renal function and patient outcomes.
 
-No statistically significant associations were observed for:
+The analysis found no statistically significant associations for diabetes, smoking status, anaemia, high blood pressure, platelet count, or creatinine phosphokinase.
 
-- Diabetes
-- Smoking status
-- Anaemia
-- High blood pressure
-- Platelet count
-- Creatinine phosphokinase
+Effect-size analysis provided additional context for approximately normally distributed continuous variables. Age showed a moderate positive effect (Cohen's d = 0.56), while ejection fraction showed a moderate negative effect (Cohen's d = -0.60). Platelet count showed a negligible to small effect (Cohen's d = -0.11).
 
-Effect sizes were additionally considered for approximately normally distributed continuous variables. Age showed a **moderate positive effect** (Cohen's d = 0.56), while ejection fraction showed a **moderate negative effect** (Cohen's d = -0.60). Platelet count showed only a **small/negligible effect** (Cohen's d = -0.11).
+Since the analysis used the non-parametric Mann–Whitney U test for creatinine phosphokinase and serum creatinine, Cohen's d was not the primary effect-size measure for these variables.
 
-Because creatinine phosphokinase and serum creatinine were analyzed using the non-parametric Mann–Whitney U test, Cohen's d was not used as the primary effect-size measure for these variables.
+The exploratory nature of the analysis and the number of univariate tests warrant caution when interpreting p-values. No formal correction for multiple testing was applied.
 
-As multiple univariate tests were performed, p-values should be interpreted cautiously. No formal multiple-testing correction was applied because this analysis was exploratory.
-
-These univariate findings were subsequently followed by multivariable logistic regression to evaluate the predictors jointly.
-
+The next step used multivariable logistic regression to examine the predictors jointly.
 
 ---
 
@@ -244,29 +169,23 @@ These univariate findings were subsequently followed by multivariable logistic r
 
 ## Correlation Analysis
 
-A Pearson correlation matrix was used as an initial screen for pairwise relationships between the available numerical variables.
+A Pearson correlation matrix served as an initial assessment of pairwise relationships between numerical variables.
 
-The selected baseline clinical predictors showed **no strong pairwise correlations**, suggesting a low risk of severe multicollinearity based on pairwise correlation alone.
+The selected baseline clinical predictors showed no strong pairwise correlations. This suggests a low risk of severe multicollinearity, although pairwise correlations alone cannot rule it out.
 
-Among the baseline variables, the strongest correlations with mortality were observed for:
+Among the baseline variables, ejection fraction showed the strongest negative correlation with mortality, while serum creatinine and age showed the strongest positive correlations. These results were consistent with the univariate findings.
 
-- **Ejection fraction:** negative correlation with mortality
-- **Serum creatinine:** positive correlation with mortality
-- **Age:** positive correlation with mortality
+The variable `time` showed the strongest correlation with `death_event`. However, it was excluded from predictive modeling because it represents follow-up duration rather than a baseline clinical characteristic.
 
-These patterns were consistent with the preceding univariate analysis.
-
-The variable **`time`** showed the strongest correlation with `death_event`, but it was **excluded from predictive modeling** because it represents follow-up duration rather than a baseline clinical characteristic available at the time of risk assessment. Including it would therefore not reflect the intended clinical prediction setting.
-
----
+Follow-up duration would not be available at the time of the intended clinical risk assessment. Including it would therefore misrepresent the clinical prediction setting.
 
 ## Logistic Regression Baseline
 
-A multivariable logistic regression model was developed as an **interpretable baseline model** for mortality prediction.
+A multivariable logistic regression model served as an interpretable baseline for mortality prediction.
 
 ### Predictor Variables
 
-The model included:
+The model included the following clinical variables:
 
 - Age
 - Anaemia
@@ -279,107 +198,95 @@ The model included:
 - Sex
 - Smoking status
 
-The target variable was:
-
-- **`death_event`**
-  - `0` = No death
-  - `1` = Death
+The target variable was `death_event`, with 0 representing survival and 1 representing death.
 
 ### Train-Test Split
 
-The dataset was split into training and testing sets using:
+The dataset was divided into training and test sets using the following configuration:
 
-- **70% training data**
-- **30% test data**
+- Training set: 70%
+- Test set: 30%
 - `random_state = 42`
-- **stratification by the target variable**
+- Stratification by target variable
 
-Stratification was used to preserve the mortality distribution across training and test sets.
+Stratification preserved the mortality distribution across both sets.
 
-No upsampling was applied before the split. This avoids introducing duplicated observations into both training and test data and keeps the held-out test set independent.
-
----
+No upsampling took place before the split. This prevented duplicated observations from entering both the training and test sets and preserved the independence of the held-out test data.
 
 ## Model Evaluation
 
-The baseline logistic regression model achieved:
+The baseline logistic regression model achieved the following results:
 
 | Metric | Result |
 |---|---:|
-| Accuracy | **0.74** |
-| ROC-AUC | **0.75** |
-| Precision – Death | **0.65** |
-| Recall – Death | **0.45** |
-| F1-score – Death | **0.53** |
-| Precision – No Death | **0.77** |
-| Recall – No Death | **0.89** |
-| F1-score – No Death | **0.82** |
+| Accuracy | 0.74 |
+| ROC-AUC | 0.75 |
+| Precision – Death | 0.65 |
+| Recall – Death | 0.45 |
+| F1-score – Death | 0.53 |
+| Precision – No Death | 0.77 |
+| Recall – No Death | 0.89 |
+| F1-score – No Death | 0.82 |
 
 ### Confusion Matrix
 
-On the held-out test set:
+| Actual outcome | Predicted survival | Predicted death |
+|---|---:|---:|
+| Survival | 54 | 7 |
+| Death | 16 | 13 |
 
-- **54 of 61 survivors** were correctly classified.
-- **13 of 29 patients who died** were correctly identified.
-- **7 survivors** were incorrectly classified as deaths.
-- **16 patients who died** were incorrectly classified as survivors.
+The model correctly classified 54 of 61 survivors but identified only 13 of the 29 patients who died. It incorrectly classified seven survivors as deaths and 16 patients who died as survivors.
 
-The model therefore performed considerably better for survivors than for patients with a fatal outcome.
-
----
+Performance was therefore considerably better for survivors than for patients with a fatal outcome.
 
 ## Clinical Interpretation
 
-The overall accuracy of **74%** appears reasonable for a simple baseline model, but accuracy alone is insufficient in this moderately imbalanced clinical dataset.
+An overall accuracy of 74% is reasonable for a simple baseline model. However, accuracy alone does not adequately describe performance in this moderately imbalanced dataset.
 
-The most important limitation is the **recall of 45% for mortality**. At the default classification threshold, the model detected fewer than half of the patients who subsequently died.
+The main limitation is a mortality recall of 45%. At the default classification threshold, the model identified fewer than half of the patients who subsequently died.
 
-From a clinical risk-stratification perspective, these **false-negative predictions** are especially important because high-risk patients could remain unidentified.
+In clinical risk stratification, these false-negative predictions are particularly concerning because patients at increased risk could remain unidentified.
 
-The ROC-AUC of **0.75** indicates **moderate discriminatory ability**. The model ranks patients with and without the mortality outcome better than chance, but substantial overlap between the two groups remains.
+The ROC-AUC of 0.75 indicates moderate discriminatory ability. The model distinguishes between patients with and without a fatal outcome better than chance, but substantial overlap between the two groups remains.
 
-The logistic regression should therefore be interpreted as an **interpretable reference model rather than a clinically deployable prediction tool**.
+The logistic regression model serves as an interpretable reference for further analysis rather than a prediction tool suitable for clinical use.
 
 ---
 
 # Limitations
 
-Several limitations should be considered when interpreting the results:
+The dataset contains only 299 patients, which limits statistical power and model generalizability. All patients received treatment at two hospitals in Faisalabad, Pakistan. The cohort may therefore not represent other healthcare systems or patient populations.
 
-- The dataset contains only **299 patients**, limiting statistical power and model generalizability.
-- The cohort originates from two hospitals in Faisalabad, Pakistan, and may not represent other healthcare systems or patient populations.
-- The analysis is observational and identifies **associations rather than causal relationships**.
-- Several univariate hypothesis tests were performed without formal multiple-testing correction because the analysis was exploratory.
-- Pairwise correlation was used as an initial multicollinearity screen; more formal diagnostics such as the **variance inflation factor (VIF)** could be considered in future analyses.
-- Model performance was evaluated on a single train-test split. Cross-validation would provide a more robust estimate of expected performance.
-- The default classification threshold of **0.5** may not be optimal for a clinical mortality-screening setting.
-- The current baseline model shows insufficient sensitivity for mortality and is **not suitable for clinical use**.
+The observational study design allows the identification of statistical associations but does not support causal conclusions. The analysis also involved multiple univariate hypothesis tests without formal correction for multiple testing.
+
+Pairwise correlation provided an initial assessment of multicollinearity. Future analyses could use more formal diagnostic methods, such as the variance inflation factor (VIF).
+
+Model evaluation relied on a single train-test split. Cross-validation would provide a more robust estimate of expected model performance.
+
+The default classification threshold of 0.5 may not be appropriate for clinical mortality screening. Given its limited sensitivity for mortality, the current baseline model is not suitable for clinical use.
 
 ---
 
 # Future Work
 
-The next phase of the project will focus on comparing the logistic regression baseline with additional machine-learning approaches.
+The next phase will compare the logistic regression baseline with alternative machine learning models and examine whether they can improve mortality detection.
 
-Potential extensions include:
+Cross-validation will provide a more robust assessment of model performance. Further analyses will explore alternative classifiers, class weighting, and other approaches to handling class imbalance.
 
-- Cross-validation for more robust performance estimation
-- Comparison with alternative classifiers
-- Evaluation of class weighting or other imbalance-handling strategies
-- Threshold optimization with explicit consideration of the sensitivity-specificity trade-off
-- Precision-recall analysis
-- Additional model calibration assessment
-- Formal multicollinearity diagnostics
-- Model interpretability and feature-importance analysis
+Threshold optimization will focus on the trade-off between sensitivity and specificity. Precision-recall analysis and model calibration will provide additional information about predictive performance.
 
-The main objective of future modeling will not simply be to maximize accuracy, but to determine whether mortality detection can be improved while maintaining clinically acceptable false-positive rates.
+Further work will also include formal multicollinearity diagnostics, model interpretability, and feature-importance analysis.
+
+The primary goal is not to maximize overall accuracy, but to improve mortality detection while maintaining clinically acceptable false-positive rates.
 
 ---
 
-# Current Conclusion
+# Conclusion
 
-Exploratory and statistical analyses consistently identified **older age, lower ejection fraction, and higher serum creatinine** as the most prominent variables associated with mortality in this cohort.
+Older age, lower ejection fraction, and higher serum creatinine emerged as the most prominent variables associated with mortality in this cohort. Both exploratory and statistical analyses supported these findings.
 
-A multivariable logistic regression baseline achieved **74% accuracy and a ROC-AUC of 0.75**, demonstrating moderate discriminatory performance. However, the model identified only **45% of patients who died**, highlighting the limitations of relying on overall accuracy in clinical prediction tasks.
+The multivariable logistic regression model achieved an accuracy of 74% and a ROC-AUC of 0.75, indicating moderate discriminatory ability. However, it identified only 45% of patients who died during follow-up.
 
-The project therefore provides a transparent baseline for subsequent machine-learning experiments and illustrates the importance of evaluating predictive models using **clinically meaningful metrics in addition to overall accuracy**.
+This result illustrates why overall accuracy alone is insufficient when evaluating clinical prediction models. A model may achieve reasonable accuracy while failing to identify a substantial proportion of high-risk patients.
+
+The project provides an interpretable baseline for further machine learning experiments, with an emphasis on clinically relevant performance metrics rather than accuracy alone.
